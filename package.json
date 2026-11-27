@@ -1,0 +1,284 @@
+{
+  "name": "zovo-latex-bibtex-inspector",
+  "displayName": "LaTeX & BibTeX Inspector",
+  "description": "Inspect .tex, .bib and .sty files offline: section outline, citations, labels, duplicate BibTeX keys, missing DOIs and shell-escape checks.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/latex-bibtex-inspector-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/latex-bibtex-inspector-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/latex-bibtex-inspector-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "latex",
+    "bibtex",
+    "tex",
+    "bib",
+    "sty",
+    "academic",
+    "bibliography",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-latexview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-latexview.viewer",
+        "displayName": "LaTeX & BibTeX Inspector",
+        "selector": [
+          { "filenamePattern": "*.tex" },
+          { "filenamePattern": "*.bib" },
+          { "filenamePattern": "*.sty" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoLatexview.openWith",
+        "title": "Open in LaTeX & BibTeX Inspector",
+        "category": "LaTeX & BibTeX Inspector",
+        "icon": "$(book)"
+      },
+      {
+        "command": "zovoLatexview.openSample",
+        "title": "Open the Sample paper.tex",
+        "category": "LaTeX & BibTeX Inspector"
+      },
+      {
+        "command": "zovoLatexview.openWalkthrough",
+        "title": "Get Started",
+        "category": "LaTeX & BibTeX Inspector"
+      },
+      {
+        "command": "zovoLatexview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "LaTeX & BibTeX Inspector"
+      },
+      {
+        "command": "zovoLatexview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "LaTeX & BibTeX Inspector"
+      },
+      {
+        "command": "zovoLatexview.auditLatexProject",
+        "title": "Audit LaTeX & BibTeX (Pro, 1 free try)",
+        "category": "LaTeX & BibTeX Inspector"
+      },
+      {
+        "command": "zovoLatexview.diffLatexFiles",
+        "title": "Compare two LaTeX or BibTeX files (Pro, 1 free try)",
+        "category": "LaTeX & BibTeX Inspector"
+      },
+      {
+        "command": "zovoLatexview.exportLatexInventory",
+        "title": "Export LaTeX & BibTeX inventory (Pro, 1 free try)",
+        "category": "LaTeX & BibTeX Inspector"
+      },
+      {
+        "command": "zovoLatexview.zovoPro.auditLatexProject",
+        "title": "Zovo Pro: Audit LaTeX & BibTeX"
+      },
+      {
+        "command": "zovoLatexview.zovoPro.diffLatexFiles",
+        "title": "Zovo Pro: Compare two LaTeX or BibTeX files"
+      },
+      {
+        "command": "zovoLatexview.zovoPro.exportLatexInventory",
+        "title": "Zovo Pro: Export LaTeX & BibTeX inventory"
+      },
+      {
+        "command": "zovoLatexview.zovoTitle.auditLatexProject",
+        "title": "Zovo Pro: Audit LaTeX & BibTeX"
+      },
+      {
+        "command": "zovoLatexview.zovoTitle.diffLatexFiles",
+        "title": "Zovo Pro: Compare two LaTeX or BibTeX files"
+      },
+      {
+        "command": "zovoLatexview.zovoTitle.exportLatexInventory",
+        "title": "Zovo Pro: Export LaTeX & BibTeX inventory"
+      },
+      {
+        "command": "zovoLatexview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLatexview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLatexview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLatexview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLatexview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLatexview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLatexview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoLatexview.zovoTitle.auditLatexProject",
+          "when": "activeCustomEditorId == 'zovo-latexview.viewer' && config.zovoLatexview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoLatexview.zovoTitle.diffLatexFiles",
+          "when": "activeCustomEditorId == 'zovo-latexview.viewer' && config.zovoLatexview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoLatexview.zovoTitle.exportLatexInventory",
+          "when": "activeCustomEditorId == 'zovo-latexview.viewer' && config.zovoLatexview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoLatexview.openWith",
+          "when": "resourceFilename =~ /\\.(tex|bib|sty)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoLatexview.zovoPro.auditLatexProject",
+          "when": "resourceFilename =~ /\\.(tex|bib|sty)$/i && !explorerResourceIsFolder && config.zovoLatexview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoLatexview.zovoPro.diffLatexFiles",
+          "when": "resourceFilename =~ /\\.(tex|bib|sty)$/i && !explorerResourceIsFolder && config.zovoLatexview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoLatexview.zovoPro.exportLatexInventory",
+          "when": "resourceFilename =~ /\\.(tex|bib|sty)$/i && !explorerResourceIsFolder && config.zovoLatexview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoLatexview.auditLatexProject", "when": "config.zovoLatexview.showProTools" },
+        { "command": "zovoLatexview.diffLatexFiles", "when": "config.zovoLatexview.showProTools" },
+        { "command": "zovoLatexview.exportLatexInventory", "when": "config.zovoLatexview.showProTools" },
+        { "command": "zovoLatexview.zovoPro.auditLatexProject", "when": "false" },
+        { "command": "zovoLatexview.zovoPro.diffLatexFiles", "when": "false" },
+        { "command": "zovoLatexview.zovoPro.exportLatexInventory", "when": "false" },
+        { "command": "zovoLatexview.zovoTitle.auditLatexProject", "when": "false" },
+        { "command": "zovoLatexview.zovoTitle.diffLatexFiles", "when": "false" },
+        { "command": "zovoLatexview.zovoTitle.exportLatexInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "LaTeX & BibTeX Inspector",
+      "properties": {
+        "zovoLatexview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "LaTeX .tex, .bib and .sty files up to this size open in LaTeX & BibTeX Inspector."
+        },
+        "zovoLatexview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed sections, labels, citations, packages and BibTeX entries shown on one page."
+        },
+        "zovoLatexview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (LaTeX audit, file diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoLatexview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 LaTeX or BibTeX files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoLatexview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.latexview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoLatexview.start",
+        "title": "Get started with LaTeX & BibTeX Inspector",
+        "description": "Inspect .tex, .bib and .sty documents offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a LaTeX .tex, .bib or .sty file",
+            "description": "Click any .tex, .bib or .sty file in the Explorer, or run Open in LaTeX & BibTeX Inspector.\n[Open the sample paper.tex](command:zovoLatexview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A LaTeX paper.tex file open in the inspector showing sections, packages, labels, citations and hygiene findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoLatexview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
